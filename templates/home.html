@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - TODO App{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4 shadow-sm">
+        <h2 class="card-title">Welcome</h2>
+        <p class="card-text">This is a simple TODO application. Use the button below to manage your todos.</p>
+        <p><a class="btn btn-primary" href="{% url 'todo_app:todo_list' %}">View TODOs</a></p>
+      </div>
+    </div>
+  </div>
+{% endblock %}

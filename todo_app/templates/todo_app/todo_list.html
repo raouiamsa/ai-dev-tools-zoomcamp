@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}TODOs{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">TODOs</h1>
+    <a class="btn btn-success" href="{% url 'todo_app:todo_create' %}">Create new TODO</a>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-8">
+      <div class="card p-3">
+        <div class="d-flex align-items-center">
+          <div class="me-3">
+            <h4 class="mb-0">Summary</h4>
+            <small class="text-muted">Quick overview of your todos</small>
+          </div>
+          <div class="ms-auto d-flex gap-2">
+            <span class="badge bg-primary">Total: {{ total }}</span>
+            <span class="badge bg-success">Resolved: {{ resolved_count }}</span>
+            <span class="badge bg-secondary">Pending: {{ pending_count }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr><th>Title</th><th>Due</th><th>Resolved</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr class="{% if item.is_resolved %}table-success{% endif %}">
+            <td class="title-cell">{{ item.title }}</td>
+            <td class="due-cell">{% if item.due_date %}{{ item.due_date }}{% else %}-{% endif %}</td>
+            <td class="status-cell">
+              {% if item.is_resolved %}
+                <span class="badge bg-success">Resolved</span>
+              {% else %}
+                <span class="badge bg-secondary">Pending</span>
+              {% endif %}
+            </td>
+            <td class="actions-cell">
+                <a class="btn btn-sm btn-warning text-dark" href="{% url 'todo_app:todo_update' item.pk %}">Edit</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'todo_app:todo_delete' item.pk %}">Delete</a>
+                {% if not item.is_resolved %}
+                  <a class="btn btn-sm btn-success" href="{% url 'todo_app:todo_toggle' item.pk %}">Resolve</a>
+                {% else %}
+                  <a class="btn btn-sm btn-success" href="{% url 'todo_app:todo_toggle' item.pk %}">Unresolve</a>
+                {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-muted">No TODOs yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

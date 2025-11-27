@@ -1,0 +1,61 @@
+/* Simple theme for the TODO app */
+:root{
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #2b6cb0; /* blue */
+  --muted: #6b7280;
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+
+html,body{
+  height:100%;
+  background: var(--bg);
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:#111827;
+}
+
+header{
+  background: linear-gradient(90deg, rgba(43,108,176,0.12), rgba(99,102,241,0.06));
+  padding:16px 24px;
+  border-radius:8px;
+}
+
+header h1 a{ text-decoration:none; color:var(--accent); }
+
+nav a{ color:var(--muted); text-decoration:none; margin-right:12px; }
+nav a:hover{ color:var(--accent); }
+
+main{ margin-top:18px; }
+
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:8px;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 6px rgba(2,6,23,0.04);
+}
+
+table{ width:100%; border-collapse:collapse; }
+th{ background:#f3f4f6; color:#374151; font-weight:600; }
+th, td{ padding:10px 12px; border-bottom:1px solid #e6e9ee; }
+
+.status-cell.resolved{ color:var(--success); font-weight:600; }
+.status-cell.pending{ color:var(--muted); }
+.resolved-row{ opacity:0.85; }
+
+.actions-cell .link{ color:var(--accent); text-decoration:none; }
+.actions-cell .link:hover{ text-decoration:underline; }
+
+.btn{ display:inline-block; padding:8px 12px; border-radius:6px; background:var(--accent); color:white; text-decoration:none; }
+.btn.secondary{ background:#6b7280; }
+
+form input[type="text"], form input[type="date"], form textarea{
+  width:100%; padding:8px 10px; border:1px solid #d1d5db; border-radius:6px; box-sizing:border-box;
+}
+
+.controls{ margin-top:12px; }
+
+@media (max-width:640px){
+  th, td{ padding:8px; }
+}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if item %}Edit{% else %}Create{% endif %} TODO{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title mb-3">{% if item %}Edit{% else %}Create{% endif %} TODO</h3>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              {{ form.title.label_tag }}
+              {{ form.title }}
+              {% for err in form.title.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+              {{ form.description.label_tag }}
+              {{ form.description }}
+              {% for err in form.description.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                {{ form.due_date.label_tag }}
+                {{ form.due_date }}
+                {% for err in form.due_date.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+              </div>
+              <div class="col-md-6 align-self-end">
+                <div class="form-check form-check-inline">
+                  {{ form.is_resolved }}
+                  {{ form.is_resolved.label_tag }}
+                </div>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button class="btn btn-primary" type="submit">Save</button>
+              <a class="btn btn-secondary ms-2" href="{% url 'todo_app:todo_list' %}">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
